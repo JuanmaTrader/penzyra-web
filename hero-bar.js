@@ -72,7 +72,7 @@
       if (S.hidden.length) html += '<div class="hrow">' + S.hidden.map((id) => '<button data-back="' + id + '">+ ' + T[id][lang()][0] + '</button>').join('') + '</div>';
       html += '<div class="hrow"><button class="on" id="hdone">' + l.done + '</button><button id="hreset">' + l.reset + '</button></div>';
     } else {
-      html += '<div class="hrow"><span class="hmuted">' + l.hint + '</span><button id="hedit">' + l.edit + '</button></div>';
+      html += '<div class="hrow"><span class="hmuted">' + l.hint + '</span></div>';
     }
     ctl.innerHTML = html;
   }
