@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penzyra · ¡Gracias por tu compra!</title>
+<link rel="icon" href="assets/favicon.png">
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; background: #0f1017; color: #e9eaf5; font: 16px/1.7 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 70px 22px; text-align: center; }
+  h1 { font-size: 34px; margin: 18px 0 10px; } .mut { color: #a4a8c0; }
+  ol { text-align: left; max-width: 480px; margin: 28px auto; padding-left: 22px; } li { margin: 10px 0; }
+  a.btn { display: inline-block; margin-top: 18px; padding: 13px 26px; border-radius: 14px; background: linear-gradient(135deg,#e5202e,#ff6a5a); color: #fff; font-weight: 700; text-decoration: none; }
+  a { color: #ff9b94; } img { width: 56px; height: 56px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="assets/brand.png" alt="">
+  <h1 id="t">¡Gracias por tu compra!</h1>
+  <p class="mut" id="p">Te enviamos tu licencia por correo. Suele llegar en un par de minutos.</p>
+  <ol id="o">
+    <li>Abre el correo de Penzyra y copia tu clave de licencia (empieza por <b>PENZYRA-</b>).</li>
+    <li>En Penzyra, abre la ventana de <b>Licencia</b> y pega la clave.</li>
+    <li>Listo: ya es tuya, sin mensualidades.</li>
+  </ol>
+  <p class="mut" id="s">¿No te llega? Revisa spam o escribe a <a href="mailto:soporte@penzyra.com">soporte@penzyra.com</a>.</p>
+  <a class="btn" href="index.html#precio" id="b">Descargar Penzyra</a>
+</div>
+<script>
+  if (!/^es/i.test(navigator.language || 'es')) {
+    document.documentElement.lang = 'en';
+    t.textContent = 'Thank you for your purchase!';
+    p.textContent = 'We emailed you your license. It usually arrives within a couple of minutes.';
+    o.innerHTML = '<li>Open the Penzyra email and copy your license key (it starts with <b>PENZYRA-</b>).</li><li>In Penzyra, open the <b>License</b> window and paste the key.</li><li>Done: it\'s yours, no monthly fees.</li>';
+    s.innerHTML = 'Not arriving? Check spam or write to <a href="mailto:soporte@penzyra.com">soporte@penzyra.com</a>.';
+    b.textContent = 'Download Penzyra';
+  }
+</script>
+</body>
+</html>
