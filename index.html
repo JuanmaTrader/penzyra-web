@@ -243,7 +243,6 @@
         <a class="btn pri" href="#precio" data-download>Descargar prueba de 7 días</a>
         <a class="btn sec" href="#herramientas">Ver cómo funciona cada herramienta</a>
       </div>
-      <div class="badges"><span class="badge hot" data-en="One payment · US$24.99">Un solo pago · US$24.99</span><span class="badge" data-en="No monthly fees">Cero mensualidades</span><span class="badge" data-en="Screen recorder included">Grabador incluido</span><span class="badge" data-en="Fully customizable bar">Barra 100 % personalizable</span></div>
       <p class="micro" data-en="No card needed to try · 7 days free · Collects none of your data">Sin tarjeta para probar · 7 días gratis · No recoge ningún dato tuyo</p>
     </div>
     <div class="stage">
@@ -252,12 +251,6 @@
         <div class="bar" id="hbar"></div>
       </div>
       <div class="hctl" id="hctl"></div>
-    </div>
-    <div class="stats" style="width:100%">
-      <div class="stat"><b>US$0</b><span data-en="per month: you pay once">al mes: pagas una sola vez</span></div>
-      <div class="stat"><b>13</b><span data-en="tools in a single bar">herramientas en una sola barra</span></div>
-      <div class="stat"><b>3+</b><span>monitores a la vez</span></div>
-      <div class="stat"><b>0</b><span>datos recogidos: todo queda en tu PC</span></div>
     </div>
   </div>
 </section>
@@ -297,63 +290,71 @@
         <a class="btn pri" href="#precio" data-download data-en="Try it free for 7 days">Probar 7 días gratis</a>
       </div>
     </div>
-    <div class="calc reveal">
-      <div>
-        <h3 data-en="Do the math with your own numbers">Haz la cuenta con tus números</h3>
-        <p class="sub" data-en="Move the sliders: it's an example with what you could be paying today.">Mueve las barras: es un ejemplo con lo que podrías estar pagando hoy.</p>
-        <div class="rng"><label><span data-en="What you pay per month for tools like these">Lo que pagas al mes por herramientas así</span><b id="cMonthV"></b></label><input class="zr" id="cMonth" type="range" min="3" max="40" step="1" value="12"></div>
-        <div class="rng"><label><span data-en="For how long">Durante cuánto tiempo</span><b id="cYearsV"></b></label><input class="zr" id="cYears" type="range" min="1" max="5" step="1" value="3"></div>
-      </div>
-      <div class="cmp">
-        <div class="row"><div class="t"><span data-en="With subscriptions">Con suscripciones</span><b id="cSubV"></b></div><div class="track"><div class="fill sub" id="cSubF"></div></div></div>
-        <div class="row"><div class="t"><span data-en="With Penzyra (once)">Con Penzyra (una sola vez)</span><b id="cPzV"></b></div><div class="track"><div class="fill pz" id="cPzF"></div></div></div>
-        <div class="save" id="cSave"></div>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- ───────── BARRA PERSONALIZABLE ───────── -->
+<!-- ───────── BARRA (capturas reales) ───────── -->
 <section id="barra">
   <div class="wrap">
-    <div class="sechead reveal">
-      <span class="eyebrow" data-en="Yours">Tuya</span>
-      <h2 data-en="Your bar, exactly how you want it">Tu barra, exactamente como la quieres</h2>
-      <p class="lead" data-en="Change its color, make it bigger or see-through, and stick it to any edge: bottom, top, or vertical on the left or right. Try it here: it's the same bar you'll have on your PC.">Cámbiale el color, hazla más grande o transparente y pégala al borde que prefieras: abajo, arriba o en vertical a la izquierda o a la derecha. Pruébalo aquí: es la misma barra que tendrás en tu PC.</p>
-    </div>
-    <div class="cz reveal" id="czRoot">
-      <div class="ctl" id="czCtl"></div>
+    <div class="split reveal">
       <div>
-        <div class="czstage">
-          <div class="czwin"><div class="tb"><i></i><i></i><i></i></div><div class="ln h"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln" style="width:75%"></div></div>
-          <span class="tag2" id="czTag"></span>
-          <div class="czbar" id="czBar"></div>
-        </div>
-        <div class="czfacts" id="czFacts"></div>
+        <span class="eyebrow" data-en="Yours">Tuya</span>
+        <h2 style="margin-top:12px" data-en="Your bar, the way you like it">Tu barra, como tú la quieres</h2>
+        <p class="lead" style="margin-top:14px" data-en="Choose its color, make it see-through, resize it and stick it to any edge of the screen. These are real screenshots of Penzyra.">Elige su color, hazla transparente, cámbiale el tamaño y pégala a cualquier borde de la pantalla. Estas son capturas reales de Penzyra.</p>
+        <ul class="ticks">
+          <li data-en="<b>Any color</b>: dark, blue, wine, light…"><b>Cualquier color</b>: oscuro, azul, vino, claro…</li>
+          <li data-en="<b>Transparency</b> from solid to icons floating"><b>Transparencia</b>, de sólida a solo iconos flotando</li>
+          <li data-en="<b>Horizontal or vertical</b>, on the left, right, top or bottom"><b>Horizontal o vertical</b>, a izquierda, derecha, arriba o abajo</li>
+          <li data-en="<b>Size</b> from 60 % to 180 %, and minimize it when it gets in the way"><b>Tamaño</b> del 60 % al 180 %, y la minimizas cuando estorba</li>
+        </ul>
+      </div>
+      <div class="desk">
+        <div class="deskrow"><img src="assets/real/barra_oscura.webp" alt="Barra de Penzyra oscura" loading="lazy"></div>
+        <div class="deskrow"><img src="assets/real/barra_azul.webp" alt="Barra de Penzyra azul" loading="lazy"></div>
+        <div class="deskrow"><img src="assets/real/barra_clara.webp" alt="Barra de Penzyra clara" loading="lazy"></div>
+        <div class="deskrow"><img src="assets/real/barra_transp.webp" alt="Barra de Penzyra transparente" loading="lazy"></div>
+        <img class="vbar" src="assets/real/barra_vertical.webp" alt="Barra de Penzyra vertical" loading="lazy">
+        <span class="cap" data-en="Real screenshots">Capturas reales</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ───────── GRABADOR ───────── -->
+<!-- ───────── GRABADOR (capturas reales) ───────── -->
 <section id="grabador" class="who">
   <div class="wrap">
-    <div class="sechead reveal">
-      <span class="eyebrow" data-en="Recorder included">Grabador incluido</span>
-      <h2 data-en="Record your screen. No extra program, no extra fee.">Graba tu pantalla. Sin otro programa y sin pagar de más.</h2>
-      <p class="lead" data-en="Pick the format for each social network, put your camera wherever and however you like, and draw while you record. It all comes with Penzyra.">Elige el formato para cada red social, pon tu cámara donde y como quieras y dibuja mientras grabas. Todo viene con Penzyra.</p>
-    </div>
-    <div class="rc reveal" id="rcRoot">
-      <div class="ctl" id="rcCtl"></div>
-      <div class="rcstage">
-        <div class="rcview"><div class="rcframe" id="rcFrame"></div></div>
-        <div class="rcinfo" id="rcInfo"></div>
+    <div class="split rev reveal">
+      <div>
+        <span class="eyebrow" data-en="Recorder included">Grabador incluido</span>
+        <h2 style="margin-top:12px" data-en="Record your screen. No extra program, no extra fee.">Graba tu pantalla. Sin otro programa y sin pagar de más.</h2>
+        <p class="lead" style="margin-top:14px" data-en="A full recorder comes with Penzyra: your camera, your voice and your drawings in the same video.">Penzyra trae un grabador completo: tu cámara, tu voz y tus dibujos en el mismo vídeo.</p>
+        <ul class="ticks">
+          <li data-en="<b>Ready-made formats</b>: TikTok · Reels · Shorts, Instagram 4:5, square, YouTube, full screen or free"><b>Formatos listos</b>: TikTok · Reels · Shorts, Instagram 4:5, cuadrado, YouTube, pantalla completa o libre</li>
+          <li data-en="<b>Camera your way</b>: circle, square or rectangle, with moving border, glow and green screen"><b>Cámara a tu manera</b>: círculo, cuadrado o rectángulo, con borde animado, brillo y pantalla verde</li>
+          <li data-en="<b>Voice and PC sound</b>, countdown, pause and choice of monitor"><b>Voz y sonido del PC</b>, cuenta atrás, pausa y elección de monitor</li>
+          <li data-en="<b>Draw while you record</b>: your strokes stay in the video"><b>Dibuja mientras grabas</b>: tus trazos quedan en el vídeo</li>
+        </ul>
+      </div>
+      <div class="desk two">
+        <img src="assets/real/rec_tiktok.webp" alt="Panel del grabador de Penzyra, formato vertical" loading="lazy">
+        <img src="assets/real/rec_yt.webp" alt="Panel del grabador de Penzyra, formato YouTube con pantalla arriba" loading="lazy">
+        <span class="cap" data-en="Real screenshots">Capturas reales</span>
       </div>
     </div>
-    <div class="rcfacts reveal">
-      <div><b data-en="Draw while you record">Dibuja mientras grabas</b><p data-en="Pen, laser, arrows and highlights stay in the video, so your viewers see exactly what you mean.">Pluma, láser, flechas y resaltados quedan en el vídeo: quien lo vea entiende justo lo que señalas.</p></div>
-      <div><b data-en="Voice, computer sound and camera">Tu voz, el sonido del PC y tu cámara</b><p data-en="Record your microphone, the sound your computer plays, or both. Mirror, shape and border of your camera are up to you.">Graba tu micrófono, el sonido que reproduce tu computador, o ambos. La forma, el borde y el espejo de tu cámara los eliges tú.</p></div>
-      <div><b data-en="Control while you record">Control mientras grabas</b><p data-en="Countdown before you start, pause and resume, and choose which monitor you record.">Cuenta atrás antes de empezar, pausa y reanudación, y eliges en qué monitor grabas.</p></div>
+  </div>
+</section>
+
+<!-- ───────── QUIÉN ESTÁ DETRÁS ───────── -->
+<section id="quien" class="pain">
+  <div class="wrap center reveal">
+    <span class="eyebrow" data-en="Who is behind it">Quién está detrás</span>
+    <h2 style="margin-top:12px" data-en="Made in Colombia by an independent developer">Hecha en Colombia por un desarrollador independiente</h2>
+    <p class="lead" style="margin:14px auto 0;max-width:640px" data-en="No investors, no ads, no selling your data. Penzyra is a small, careful product: if something fails, you write and a real person answers.">Sin inversionistas, sin publicidad y sin vender tus datos. Penzyra es un producto pequeño y cuidado: si algo falla, escribes y te responde una persona.</p>
+    <div class="trust">
+      <div><b data-en="7 days free">7 días gratis</b><span data-en="the full app, no card">la app completa, sin tarjeta</span></div>
+      <div><b data-en="14-day refund">Devolución 14 días</b><span data-en="if it doesn't convince you">si no te convence</span></div>
+      <div><b data-en="Your data stays with you">Tus datos son tuyos</b><span data-en="everything stays on your PC">todo queda en tu PC</span></div>
+      <div><b data-en="Updates included">Actualizaciones incluidas</b><span data-en="all of version 1">toda la versión 1</span></div>
     </div>
   </div>
 </section>
@@ -628,7 +629,7 @@
         <li>Tu licencia funciona sin conexión</li>
       </ul>
       <a class="btn pri" href="#" data-download id="buyBtn">Empezar prueba gratis de 7 días</a>
-      <div class="trial">Sin tarjeta para probar. Si te gusta, compras la licencia desde la propia app.</div>
+      <div class="trial" data-en="No card needed to try. If you buy and it doesn&#39;t convince you, you get your money back within 14 days.">Sin tarjeta para probar. Si compras y no te convence, te devolvemos el dinero dentro de los 14 días.</div>
     </div>
     <div class="compare reveal">
       <div><b>Una sola vez</b>sin cuotas, sin sorpresas</div>

@@ -141,3 +141,23 @@ input[type=range].zr::-moz-range-thumb { width: 20px; height: 20px; border-radiu
 @media (max-width: 960px) { .rc { grid-template-columns: 1fr; } .rcfacts { grid-template-columns: 1fr; } .rcview { height: 380px; } }
 @media (prefers-reduced-motion: reduce) { .cam::before, .cam.b-pulse, .rcrec::before, .rcscr svg.draw path { animation: none !important; } }
 .rcstage { position: sticky; top: 86px; } @media (max-width: 960px) { .rcstage { position: static; } }
+
+/* ── capturas reales ── */
+.split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.split.rev { grid-template-columns: 1.1fr 1fr; } .split.rev > div:first-child { order: 2; }
+.ticks { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+.ticks li { position: relative; padding-left: 28px; color: var(--mut); }
+.ticks li b { color: var(--txt); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+.desk { position: relative; border-radius: 24px; padding: 34px 28px 40px 80px; display: grid; gap: 22px; justify-items: center;
+  background: radial-gradient(120% 90% at 20% 0%, #5b6cff 0%, #2c2f7a 38%, #151636 75%), #151636; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px var(--line); overflow: hidden; }
+.desk img { max-width: 100%; height: auto; filter: drop-shadow(0 10px 22px rgba(0,0,0,.35)); }
+.deskrow img { width: min(500px, 100%); }
+.deskrow:nth-child(4) img { width: min(460px, 100%); }
+.vbar { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); width: 48px !important; }
+.desk.two { padding: 34px 28px 44px; grid-template-columns: 1fr 1fr; align-items: start; gap: 20px; background: radial-gradient(120% 90% at 80% 0%, #ff6a5a 0%, #6a2a5a 40%, #1a1230 78%), #1a1230; }
+.cap { position: absolute; right: 16px; bottom: 12px; font-size: 12px; color: rgba(255,255,255,.7); background: rgba(0,0,0,.35); padding: 3px 10px; border-radius: 99px; }
+.trust { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; }
+.trust div { padding: 22px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.trust b { display: block; font-size: 17px; } .trust span { color: var(--mut); font-size: 14px; }
+@media (max-width: 960px) { .split, .split.rev { grid-template-columns: 1fr; gap: 32px; } .split.rev > div:first-child { order: 0; } .trust { grid-template-columns: 1fr 1fr; } .desk { padding-left: 70px; } .desk.two { grid-template-columns: 1fr 1fr; padding-left: 16px; padding-right: 16px; } }
