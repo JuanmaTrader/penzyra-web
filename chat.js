@@ -188,7 +188,7 @@
   const root = el('div', 'pzc'); root.setAttribute('translate', 'no');
   const fab = el('button', 'pzc-fab'); fab.type = 'button'; fab.innerHTML = '<img src="assets/chat-icon.png" alt="" width="46" height="46"><span class="pzc-dot">1</span>';
   const tip = el('div', 'pzc-tip'); tip.setAttribute('role', 'status');
-  const help = el('button', 'pzc-help'); help.type = 'button'; help.innerHTML = SVG_HELP;
+  const help = el('button', 'pzc-help'); help.type = 'button'; help.innerHTML = SVG_MAIL;
   const helpTip = el('div', 'pzc-help-tip');
 
   const bot = el('div', 'pzc-panel'); bot.id = 'pzcBot'; bot.setAttribute('role', 'dialog');
