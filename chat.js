@@ -16,13 +16,13 @@
   // ───────────────── Textos de la interfaz ─────────────────
   const UI = {
     es: {
-      title: 'Penzyra', sub: 'Asistente automático · respuestas al instante',
-      hello: '<p>Hola, soy <b>Penzyra</b>.</p><p>Te cuento todo sobre el programa: las herramientas, la prueba gratis, el pago y la licencia. Elige un tema o escribe tu pregunta.</p><p style="color:#a4a8c0;font-size:13px">Soy un asistente automático, no una persona. Si no encuentro tu respuesta, puedes escribir a soporte.</p>',
+      title: 'Penzyra', sub: 'Pregúntame lo que quieras sobre Penzyra',
+      hello: '<p>Hola, soy <b>Penzyra</b>.</p><p>Te cuento todo sobre el programa: las herramientas, la prueba gratis, el pago y la licencia. Elige un tema o escribe tu pregunta.</p><p style="color:#a4a8c0;font-size:13px">Si no encuentro tu respuesta, puedes escribir a soporte.</p>',
       placeholder: 'Escribe tu pregunta…', send: 'Enviar', close: 'Cerrar', open: 'Abrir el asistente de Penzyra',
       tip: 'Hola, soy Penzyra. ¿Tienes dudas? Pregúntame.', helpTip: 'Escribe a soporte', helpLabel: 'Escribir a soporte',
       menu: 'Volver al menú', support: 'Escribir a soporte', more: 'Otras preguntas de este tema',
       pick: 'Elige una pregunta:', sorry: 'No encontré una respuesta clara a eso. Estas preguntas pueden ayudarte, o puedes escribir a soporte y te respondemos por correo:',
-      thanks: 'De nada. ¿Algo más en lo que te ayude?', foot: 'Respuestas automáticas. Para algo personal, usa el botón de la izquierda.',
+      thanks: 'De nada. ¿Algo más en lo que te ayude?', foot: 'Para algo personal, escribe a soporte con el botón de la izquierda.',
       fTitle: 'Escríbenos', fSub: 'Te respondemos por correo',
       fIntro: 'Cuéntanos tu duda o problema. Te contestamos al correo que escribas aquí.',
       fEmail: 'Tu correo', fEmail2: 'Confirma tu correo', fMsg: 'Tu mensaje', fSend: 'Enviar mensaje', fSending: 'Enviando…',
@@ -32,13 +32,13 @@
       okTitle: 'Mensaje enviado', okText: 'Te responderemos a <b>{email}</b>. Si no ves la respuesta, mira también la carpeta de correo no deseado.', again: 'Enviar otro mensaje',
     },
     en: {
-      title: 'Penzyra', sub: 'Automatic assistant · instant answers',
-      hello: '<p>Hi, I\'m <b>Penzyra</b>.</p><p>I can tell you about the program: the tools, the free trial, payment and your license. Pick a topic or type your question.</p><p style="color:#a4a8c0;font-size:13px">I\'m an automatic assistant, not a person. If I can\'t find your answer, you can write to support.</p>',
+      title: 'Penzyra', sub: 'Ask me anything about Penzyra',
+      hello: '<p>Hi, I\'m <b>Penzyra</b>.</p><p>I can tell you about the program: the tools, the free trial, payment and your license. Pick a topic or type your question.</p><p style="color:#a4a8c0;font-size:13px">If I can\'t find your answer, you can write to support.</p>',
       placeholder: 'Type your question…', send: 'Send', close: 'Close', open: 'Open the Penzyra assistant',
       tip: 'Hi, I\'m Penzyra. Any questions? Ask me.', helpTip: 'Write to support', helpLabel: 'Write to support',
       menu: 'Back to menu', support: 'Write to support', more: 'More questions on this topic',
       pick: 'Pick a question:', sorry: 'I couldn\'t find a clear answer to that. These questions may help, or you can write to support and we\'ll reply by email:',
-      thanks: 'You\'re welcome. Anything else I can help with?', foot: 'Automatic answers. For something personal, use the button on the left.',
+      thanks: 'You\'re welcome. Anything else I can help with?', foot: 'For something personal, write to support with the button on the left.',
       fTitle: 'Write to us', fSub: 'We reply by email',
       fIntro: 'Tell us your question or problem. We\'ll reply to the email you write here.',
       fEmail: 'Your email', fEmail2: 'Confirm your email', fMsg: 'Your message', fSend: 'Send message', fSending: 'Sending…',
@@ -221,15 +221,24 @@
   function reply(html, then) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { say(html, 'bot'); if (then) then(); return; }
-    busy = true; chips.style.visibility = 'hidden';
-    const ty = el('div', 'pzc-typing', '<i></i><i></i><i></i>'); msgs.insertBefore(ty, chips); scroll();
-    setTimeout(() => { ty.remove(); say(html, 'bot'); busy = false; chips.style.visibility = ''; if (then) then(); }, 380 + Math.min(500, html.length / 3));
+    busy = true; chips.classList.add('off');
+    const plain = html.replace(/<[^>]+>/g, '').length;
+    setTimeout(() => {                                   // 1) pausa breve tras tu mensaje, luego aparecen los puntitos
+      const ty = el('div', 'pzc-typing', '<i></i><i></i><i></i>'); msgs.insertBefore(ty, chips); scroll();
+      setTimeout(() => {                                 // 2) los puntitos se desvanecen y entra la respuesta
+        ty.classList.add('out');
+        setTimeout(() => {
+          ty.remove(); say(html, 'bot');
+          setTimeout(() => { busy = false; chips.classList.remove('off'); if (then) then(); }, 380);   // 3) las opciones llegan despues
+        }, 260);
+      }, 900 + Math.min(1100, plain * 6));
+    }, 420);
   }
   function setChips(items) {
     chips.innerHTML = '';
     items.forEach((it) => {
       const b = el('button', 'pzc-chip' + (it.cls ? ' ' + it.cls : '')); b.type = 'button'; b.textContent = it.label;
-      b.addEventListener('click', () => { if (!busy) it.run(); }); chips.appendChild(b);
+      b.style.animationDelay = (chips.children.length * 70) + 'ms'; b.addEventListener('click', () => { if (!busy) it.run(); }); chips.appendChild(b);
     });
     scroll();
   }
