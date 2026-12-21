@@ -8,7 +8,7 @@
   const testMode = /[?&]pz=test\b/.test(location.search) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const cfg = testMode ? PADDLE.sandbox : PADDLE.live;
   // La venta publica se abre cambiando PUBLIC_SALE a true. Mientras sea false, el boton solo aparece con ?paddle=1 (para pruebas del dueno).
-  const PUBLIC_SALE = false;
+  const PUBLIC_SALE = true;
   if (!testMode && !PUBLIC_SALE && !/[?&]paddle=1\b/.test(location.search)) return;
   if (!cfg.token || !cfg.priceId) return;                       // sin credenciales reales: la web sigue solo con la prueba gratis
 
