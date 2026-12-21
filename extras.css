@@ -161,3 +161,15 @@ input[type=range].zr::-moz-range-thumb { width: 20px; height: 20px; border-radiu
 .trust div { padding: 22px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
 .trust b { display: block; font-size: 17px; } .trust span { color: var(--mut); font-size: 14px; }
 @media (max-width: 960px) { .split, .split.rev { grid-template-columns: 1fr; gap: 32px; } .split.rev > div:first-child { order: 0; } .trust { grid-template-columns: 1fr 1fr; } .desk { padding-left: 70px; } .desk.two { grid-template-columns: 1fr 1fr; padding-left: 16px; padding-right: 16px; } }
+
+/* — Presentación: marcos centrados, bordes redondeados y brillo suave — */
+.desk { padding: 40px 84px 48px; }
+.desk .vbar { left: 20px; }
+.desk img { filter: drop-shadow(0 12px 26px rgba(0,0,0,.38)) drop-shadow(0 0 30px rgba(140,110,255,.28)); }
+.desk.pens { padding: 44px 40px 52px; gap: 18px; }
+.desk.pens img { width: 100%; max-width: 560px; border-radius: 20px; filter: none;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 14px 34px rgba(0,0,0,.42), 0 0 44px rgba(140,110,255,.35); }
+.desk.pens img + img { margin-top: 0 !important; max-width: 560px; }
+@media (max-width: 960px) { .desk { padding-left: 70px; padding-right: 40px; } .desk.pens { padding: 36px 20px 48px; } }
+.desk .vbar { top: 22px; bottom: 22px; transform: none; height: calc(100% - 44px); width: auto !important; max-width: 60px; left: 22px; object-fit: contain; }
+.desk:not(.pens):not(.two) { padding-left: 96px; padding-right: 36px; }
