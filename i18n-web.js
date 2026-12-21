@@ -141,7 +141,7 @@ window.I18N_EN = {
  "Cuando hay una versión nueva, Penzyra te avisa y se actualiza sola. Las mejoras y los arreglos de la versión 1 son gratis para siempre. Si algún día sale una versión 2 con grandes novedades, tendrás un descuento para pasar a ella, y la 1 seguirá funcionando.": "When there's a new version, Penzyra tells you and updates itself. Improvements and fixes for version 1 are free forever. If a version 2 with big new features ever comes out, you'll get a discount to move up to it, and version 1 will keep working.",
  "<b>v1.0</b><span>Pluma, marcador, resaltador de lectura, neón, arcoíris, láser, borrador, formas, recorte y grabadora.</span>": "<b>v1.0</b><span>Pen, marker, reading highlighter, neon, rainbow, laser, eraser, shapes, snip and recorder.</span>",
  "<b>v1.1</b><span>Pizarra con papel y trama a elegir, prueba de 7 días y actualizaciones automáticas.</span>": "<b>v1.1</b><span>Whiteboard with paper and pattern to choose, 7-day trial and automatic updates.</span>",
- "<b>v1.2</b><span>Español e inglés: eliges el idioma con una bandera.</span>": "<b>v1.2</b><span>Spanish and English: pick your language with a flag.</span>",
+ "<b>v1.2</b><span>Español e inglés: eliges el idioma en Ajustes.</span>": "<b>v1.2</b><span>Spanish and English: pick your language in Settings.</span>",
  "<b>Próximo</b><span>Versión para Mac, texto sobre la pantalla y foco tipo linterna.</span>": "<b>Next</b><span>Mac version, text on screen and a flashlight-style spotlight.</span>",
  "Preguntas": "FAQ",
  "Lo que suelen preguntar": "What people usually ask",
