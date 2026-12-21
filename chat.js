@@ -20,7 +20,7 @@
       hello: '<p>Hola, soy <b>Penzyra</b>.</p><p>Te cuento todo sobre el programa: las herramientas, la prueba gratis, el pago y la licencia. Elige un tema o escribe tu pregunta.</p><p style="color:#a4a8c0;font-size:13px">Si no encuentro tu respuesta, puedes escribir a soporte.</p>',
       placeholder: 'Escribe tu pregunta…', send: 'Enviar', close: 'Cerrar', open: 'Abrir el asistente de Penzyra',
       tip: 'Hola, soy Penzyra. ¿Tienes dudas? Pregúntame.', helpTip: 'Escribe a soporte', helpLabel: 'Escribir a soporte',
-      menu: 'Volver al menú', support: 'Escribir a soporte', more: 'Otras preguntas de este tema',
+      helpMsg: 'Claro. Escríbenos desde el botón y te respondemos por correo lo antes posible.', menu: 'Volver al menú', support: 'Escribir a soporte', more: 'Otras preguntas de este tema',
       pick: 'Elige una pregunta:', sorry: 'No encontré una respuesta clara a eso. Estas preguntas pueden ayudarte, o puedes escribir a soporte y te respondemos por correo:',
       thanks: 'De nada. ¿Algo más en lo que te ayude?', foot: 'Para algo personal, escribe a soporte con el botón de la izquierda.',
       fTitle: 'Escríbenos', fSub: 'Te respondemos por correo',
@@ -36,7 +36,7 @@
       hello: '<p>Hi, I\'m <b>Penzyra</b>.</p><p>I can tell you about the program: the tools, the free trial, payment and your license. Pick a topic or type your question.</p><p style="color:#a4a8c0;font-size:13px">If I can\'t find your answer, you can write to support.</p>',
       placeholder: 'Type your question…', send: 'Send', close: 'Close', open: 'Open the Penzyra assistant',
       tip: 'Hi, I\'m Penzyra. Any questions? Ask me.', helpTip: 'Write to support', helpLabel: 'Write to support',
-      menu: 'Back to menu', support: 'Write to support', more: 'More questions on this topic',
+      helpMsg: 'Of course. Write to us with the button below and we will reply by email as soon as we can.', menu: 'Back to menu', support: 'Write to support', more: 'More questions on this topic',
       pick: 'Pick a question:', sorry: 'I couldn\'t find a clear answer to that. These questions may help, or you can write to support and we\'ll reply by email:',
       thanks: 'You\'re welcome. Anything else I can help with?', foot: 'For something personal, write to support with the button on the left.',
       fTitle: 'Write to us', fSub: 'We reply by email',
@@ -112,6 +112,8 @@
         { es: 'La licencia es personal. Si necesitas licencias para un equipo, escríbenos y te hacemos un precio.', en: 'The license is personal. If you need licenses for a team, write to us and we\'ll quote you a price.' }),
     ]),
     T('dl', 'Descarga e instalación', 'Download and install', [
+      q('d0', 'descargar descargo bajar bajo obtener conseguir instalar instalador instalo programa app aplicacion software download get install installer where link enlace boton exe', ['¿Cómo descargo Penzyra?', 'How do I download Penzyra?'],
+        { es: 'En la sección [Precio](#precio) pulsa **Empezar prueba gratis de 7 días**. Se descarga el instalador (**Penzyra-Setup.exe**) para Windows 10 u 11. Ábrelo, sigue los pasos y Penzyra aparecerá junto al reloj. No hace falta tarjeta ni cuenta.', en: 'In the [Pricing](#precio) section press **Start free 7-day trial**. The installer (**Penzyra-Setup.exe**) for Windows 10 or 11 downloads. Open it, follow the steps and Penzyra will appear next to the clock. No card or account needed.' }),
       q('d1', 'requisitos windows version sistema compatible requirements system compatible', ['¿Qué necesito para usarlo?', 'What do I need to run it?'],
         { es: 'Un computador con **Windows 10 u 11**. La versión para Mac está en preparación.', en: 'A computer with **Windows 10 or 11**. The Mac version is in preparation.' }),
       q('d2', 'aviso advertencia smartscreen protegio pc virus malware firma editor desconocido peligroso warning blocked unknown publisher unsafe', ['Windows me muestra un aviso', 'Windows shows a warning'],
@@ -152,6 +154,8 @@
         { es: 'Si compartes toda tu pantalla, lo que dibujas se ve para todos, porque Penzyra dibuja directamente sobre ella.', en: 'If you share your whole screen, what you draw is visible to everyone, because Penzyra draws directly on it.' }),
       q('c3', 'tableta wacom huion xp-pen lapiz presion tablet pen pressure stylus', ['¿Funciona con mi tableta?', 'Does it work with my tablet?'],
         { es: 'Funciona con tabletas **Wacom**, con presión en el trazo. Si usas otra marca, como Huion o XP-Pen, y algo no te funciona, escríbenos.', en: 'It works with **Wacom** tablets, with pressure on the stroke. If you use another brand, such as Huion or XP-Pen, and something doesn\'t work, write to us.' }),
+      q('c5', 'celular movil telefono tableta ipad android app iphone phone mobile tablet', ['¿Hay app para celular o tableta?', 'Is there an app for phones or tablets?'],
+        { es: 'Hoy Penzyra es para **Windows 10 y 11**, incluidas las tabletas con Windows como Surface. Una app para iPad y Android aún no existe; si te interesa, escríbenos y te avisamos cuando haya novedades.', en: 'Today Penzyra is for **Windows 10 and 11**, including Windows tablets such as Surface. An iPad and Android app does not exist yet; if you are interested, write to us and we will let you know when there is news.' }),
       q('c4', 'monitores pantallas multiples varios dos monitors screens multiple dual', ['¿Y con varios monitores?', 'What about multiple monitors?'],
         { es: 'Sí, funciona con **3 o más monitores a la vez**, y el recorte puede abarcar dos pantallas.', en: 'Yes, it works with **3 or more monitors at once**, and snips can span two screens.' }),
     ]),
@@ -168,20 +172,23 @@
 
   // ───────────────── Busqueda por palabras clave ─────────────────
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s-]/g, ' ');
-  const STOP = new Set('que como cual cuales para por con sin los las del una uno unos unas esta este esto ese esa mis tus hay mas muy pero the and for with how can what does you your are not any from this that have has was can'.split(' '));
-  const toks = (s) => norm(s).split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
-  ALL.forEach((x) => { x.kws = new Set(toks(x.kw)); x.titleToks = new Set(toks(x.q.es + ' ' + x.q.en)); });
+  const STOP = new Set('que como cual cuales para por con sin los las del una uno unos unas esta este esto ese esa mis tus hay mas muy pero the and for with how can what does you your are not any from this that have has was can app programa software quiero puedo necesito quisiera favor ayuda saber dime decir cosa'.split(' '));
+  // Raiz aproximada: descargo, descargar, descargas, descargando -> 'desca'; precio/precios -> 'preci'
+  const stem = (w) => (w.length > 5 ? w.slice(0, 5) : w.length === 5 ? w.slice(0, 4) : w);
+  const SYN = { 'bajar': 'descargar', 'bajo': 'descargar', 'conseguir': 'descargar', 'obtener': 'descargar', 'costo': 'precio', 'valor': 'precio', 'plata': 'precio', 'dinero': 'precio', 'gratis': 'prueba', 'free': 'trial', 'compro': 'comprar', 'adquirir': 'comprar', 'ayuda': 'soporte', 'help': 'support', 'contacto': 'soporte', 'contact': 'support', 'virus': 'smartscreen', 'peligroso': 'smartscreen', 'bloqueado': 'smartscreen', 'error': 'smartscreen', 'celular': 'tableta', 'movil': 'tableta', 'ipad': 'tableta', 'android': 'tableta', 'phone': 'tablet', 'linux': 'mac', 'ordenador': 'windows', 'computador': 'windows', 'pc': 'windows', 'laptop': 'windows' };
+  const toks = (s) => norm(s).split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w)).map((w) => SYN[w] || w);
+  ALL.forEach((x) => {
+    x.kws = new Set(toks(x.kw).map(stem));
+    x.titleToks = new Set(toks(x.q.es + ' ' + x.q.en).map(stem));
+  });
+  const BOOST = { d0: 1, p2: 1, p1: 1, c5: 1, t4: 0.5 };
   function search(text) {
-    const ts = toks(text); if (!ts.length) return [];
-    const scored = ALL.map((x) => {
+    const ts = toks(text).map(stem); if (!ts.length) return [];
+    return ALL.map((x) => {
       let s = 0;
-      ts.forEach((w) => {
-        if (x.kws.has(w)) s += 3; else if (x.titleToks.has(w)) s += 3;
-        else if (w.length >= 4) { for (const k of x.kws) { if (k.length >= 4 && (k.startsWith(w) || w.startsWith(k))) { s += 1.5; break; } } }
-      });
-      return { x, s };
+      ts.forEach((w) => { if (x.kws.has(w)) s += 3; else if (x.titleToks.has(w)) s += 2.5; });
+      return { x, s: s ? s + (BOOST[x.id] || 0) : 0 };
     }).filter((r) => r.s > 0).sort((a, b) => b.s - a.s);
-    return scored;
   }
 
   // ───────────────── Construccion de la interfaz ─────────────────
@@ -267,7 +274,10 @@
     if (/^(hola|buenas|buenos dias|buenas tardes|hello|hi|hey)\b/.test(n) && n.split(/\s+/).length <= 3) { reply(U('hello'), showMenu); return; }
     if (/^(gracias|muchas gracias|thanks|thank you|thx)\b/.test(n)) { reply('<p>' + U('thanks') + '</p>', showMenu); return; }
     const res = search(t);
-    if (res.length && res[0].s >= 3) { answer(res[0].x, false); return; }
+    if (res.length && res[0].s >= 2.5 && (res.length === 1 || res[0].s > res[1].s)) { answer(res[0].x, false); return; }
+    if (res.length && res[0].s >= 2.5) { const top = res.filter((r) => r.s === res[0].s).slice(0, 3); if (top.length === 1) { answer(top[0].x, false); return; } }
+    const wantsHelp = /(soporte|support|ayuda|help|contact|humano|persona|human|agente|queja|problema|problem|reclam|hablar|speak|talk|escrib|write|email|correo)/.test(n);
+    if (wantsHelp) { reply('<p>' + U('helpMsg') + '</p>', () => setChips([supportChip(), menuChip()])); return; }
     const sug = res.slice(0, 3).map((r) => ({ label: r.x.q[lang()], run: () => answer(r.x, true) }));
     reply('<p>' + U('sorry') + '</p>', () => setChips(sug.concat([supportChip(), menuChip()])));
   }
