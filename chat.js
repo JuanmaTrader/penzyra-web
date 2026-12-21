@@ -147,7 +147,7 @@
     ]),
     T('compat', 'Compatibilidad', 'Compatibility', [
       q('c1', 'mac apple macos macbook', ['¿Funciona en Mac?', 'Does it work on Mac?'],
-        { es: 'Hoy está disponible para **Windows 10 y 11**. La versión para Mac está en preparación: quien compre la licencia no tendrá que pagar otra vez por ella.', en: 'Today it is available for **Windows 10 and 11**. The Mac version is in preparation: whoever buys the license won\'t have to pay again for it.' }),
+        { es: 'Hoy está disponible para **Windows 10 y 11**. La versión para Mac está en preparación y tendrá su propia licencia, aparte de la de Windows.', en: 'Today it is available for **Windows 10 and 11**. The Mac version is in preparation and will have its own license, separate from the Windows one.' }),
       q('c2', 'zoom meet teams videollamada compartir pantalla reunion video call share screen meeting powerpoint', ['¿Se ve en Zoom, Meet y Teams?', 'Does it show in Zoom, Meet and Teams?'],
         { es: 'Si compartes toda tu pantalla, lo que dibujas se ve para todos, porque Penzyra dibuja directamente sobre ella. Estamos terminando las pruebas con PowerPoint a pantalla completa.', en: 'If you share your whole screen, what you draw is visible to everyone, because Penzyra draws directly on it. We are finishing tests with full-screen PowerPoint.' }),
       q('c3', 'tableta wacom huion xp-pen lapiz presion tablet pen pressure stylus', ['¿Funciona con mi tableta?', 'Does it work with my tablet?'],

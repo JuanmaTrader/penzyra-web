@@ -152,7 +152,7 @@ window.I18N_EN = {
  "¿Cómo llegan las actualizaciones?": "How do updates arrive?",
  "Penzyra las descarga sola cuando hay una versión nueva y te avisa. Tú decides cuándo reiniciar para aplicarla.": "Penzyra downloads them by itself when there's a new version and lets you know. You decide when to restart to apply it.",
  "¿Funciona en Mac?": "Does it work on Mac?",
- "Hoy está disponible para Windows 10 y 11. La versión para Mac está en preparación: quien compre la licencia no tendrá que pagar otra vez por ella.": "Today it's available for Windows 10 and 11. The Mac version is in the works: whoever buys the license won't have to pay again for it.",
+ "Hoy está disponible para Windows 10 y 11. La versión para Mac está en preparación y tendrá su propia licencia, aparte de la de Windows.": "Today it's available for Windows 10 and 11. The Mac version is in the works and will have its own license, separate from the Windows one.",
  "¿Funciona con mi tableta?": "Does it work with my tablet?",
  "Funciona con tabletas Wacom, con presión en el trazo. Estamos probando otras marcas como Huion y XP-Pen. Si te falla, escríbenos.": "It works with Wacom tablets, with pressure on the stroke. We're testing other brands like Huion and XP-Pen. If it fails for you, write to us.",
  "¿Se ve en Zoom, Meet y Teams?": "Can people see it on Zoom, Meet and Teams?",
