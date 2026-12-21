@@ -179,10 +179,12 @@
   .amount small { font-size: 26px; font-weight: 700; vertical-align: top; margin-right: 4px; color: var(--mut); }
   .once { color: var(--mut); margin-bottom: 26px; }
   .list { list-style: none; padding: 0; margin: 0 0 30px; text-align: left; display: grid; gap: 11px; }
-  .list li { display: flex; gap: 12px; align-items: flex-start; }
-  .list li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: rgba(52,199,89,.2); color: var(--ok); display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 2px; }
+  .list li { display: block; position: relative; padding-left: 34px; }
+  .list li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: rgba(52,199,89,.2); color: var(--ok); display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 2px; }
   .price-box .btn { width: 100%; justify-content: center; }
   .paynote { flex-basis: 100%; margin: 14px 0 0; font-size: 12.5px; color: var(--mut); }
+  .buynote { display: none; margin: -2px 0 12px; font-size: 12px; color: rgba(255,255,255,.42); align-items: center; justify-content: center; gap: 6px; }
+  .buynote:not([hidden]) { display: flex; }
   .secpay { margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); text-align: left; font-size: 13.5px; color: var(--mut); }
   .secpay .sp-h { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 14.5px; margin-bottom: 6px; }
   .secpay .sp-h svg { color: var(--acc2); flex: none; }
@@ -671,6 +673,7 @@
         <li>Tu licencia funciona sin conexión</li>
       </ul>
       <a class="btn pri" href="#" data-buy hidden style="margin-bottom:10px">Comprar ahora</a>
+      <div class="buynote" data-buy-note hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Secure payment processed by Paddle · we never see your card">Pago seguro procesado por Paddle · no vemos tu tarjeta</span></div>
       <a class="btn pri" href="#" data-download id="buyBtn">Empezar prueba gratis de 7 días</a>
       <div class="trial" data-en="No card needed to try. If you buy and it doesn&#39;t convince you, you get your money back within 14 days.">Sin tarjeta para probar. Si compras y no te convence, te devolvemos el dinero dentro de los 14 días.</div>
       <div class="secpay">

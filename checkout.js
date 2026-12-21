@@ -31,6 +31,7 @@
   s.onload = () => {
     if (cfg.env === 'sandbox') Paddle.Environment.set('sandbox');
     Paddle.Initialize({ token: cfg.token });
+    document.querySelectorAll('[data-buy-note]').forEach((n) => { n.hidden = false; });
     document.querySelectorAll('[data-buy]').forEach((b) => { b.hidden = false; b.addEventListener('click', (e) => { e.preventDefault(); open(); }); });
     paint();
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
