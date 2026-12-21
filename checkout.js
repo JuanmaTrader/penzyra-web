@@ -2,11 +2,14 @@
 // Para probar el sandbox: abrir la web con ?pz=test (o desde localhost).
 (function () {
   const PADDLE = {
-    live:    { env: 'production', token: '', priceId: '' },                                   // ← se rellena al aprobar la cuenta real
+    live:    { env: 'production', token: 'live_49c19fa1054ccbbe7777f4168a3', priceId: 'pri_01mad1r1dvy9kpp18162kzxqr0' },   // token publico del checkout (por diseno) y precio unico US$24.99
     sandbox: { env: 'sandbox', token: 'test_d63a5e339300cb1a73c7d30bd51', priceId: 'pri_01maaqxs25j6b7x5wyxbeajx8h' },
   };
   const testMode = /[?&]pz=test\b/.test(location.search) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const cfg = testMode ? PADDLE.sandbox : PADDLE.live;
+  // La venta publica se abre cambiando PUBLIC_SALE a true. Mientras sea false, el boton solo aparece con ?paddle=1 (para pruebas del dueno).
+  const PUBLIC_SALE = false;
+  if (!testMode && !PUBLIC_SALE && !/[?&]paddle=1\b/.test(location.search)) return;
   if (!cfg.token || !cfg.priceId) return;                       // sin credenciales reales: la web sigue solo con la prueba gratis
 
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'es');
