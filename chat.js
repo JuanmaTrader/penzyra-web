@@ -101,7 +101,7 @@
       q('p2', 'pagar compra comprar pago como metodos tarjeta paypal buy purchase pay payment how methods card', ['¿Cómo pago?', 'How do I pay?'],
         { es: () => buyReady() ? 'Pulsa **Comprar ahora** en la sección [Precio](#precio). El pago se abre en una ventana segura de Paddle, nuestra plataforma de pagos. Al terminar te llega tu clave por correo en unos minutos.' : 'La compra en línea se está activando. Mientras tanto puedes **probar los 7 días completos sin pagar**; cuando esté lista, aparecerá aquí el botón **Comprar ahora**. Si quieres que te avisemos, escríbenos.', en: () => buyReady() ? 'Press **Buy now** in the [Pricing](#precio) section. Payment opens in a secure Paddle window, our payment platform. When it finishes, your key arrives by email within a few minutes.' : 'Online purchase is being activated. Meanwhile you can **try the full 7 days for free**; when it is ready, the **Buy now** button will appear here. If you want us to let you know, write to us.' }),
       q('p3', 'seguro seguridad confiable datos tarjeta paddle safe secure trust card data', ['¿Es seguro pagar?', 'Is it safe to pay?'],
-        { es: 'El pago lo procesa **Paddle**, una plataforma de pagos especializada en software. Penzyra no ve ni guarda los datos de tu tarjeta.', en: 'Payment is processed by **Paddle**, a payments platform specialized in software. Penzyra never sees or stores your card details.' }),
+        { es: 'El pago lo procesa **Paddle**, una plataforma de pagos especializada en software. Penzyra no ve ni guarda los datos de tu tarjeta. Lee sus [términos de compra](https://www.paddle.com/legal/buyer-terms) y su [privacidad](https://www.paddle.com/legal/privacy).', en: 'Payment is processed by **Paddle**, a payments platform specialized in software. Penzyra never sees or stores your card details. Read their [buyer terms](https://www.paddle.com/legal/buyer-terms) and [privacy policy](https://www.paddle.com/legal/privacy).' }),
       q('p4', 'reembolso devolucion devuelven dinero garantia refund money back guarantee return', ['¿Puedo pedir reembolso?', 'Can I get a refund?'],
         { es: 'Sí. Si compras y no te convence, te devolvemos el dinero **dentro de los 14 días** siguientes a la compra, sin tener que explicar el motivo. Más detalles en [Reembolsos](reembolso.html).', en: 'Yes. If you buy and it doesn\'t convince you, we refund your money **within 14 days** of purchase, no reason needed. More details in [Refunds](reembolso.html).' }),
       q('p5', 'impuestos iva factura recibo comprobante tax vat invoice receipt', ['¿Impuestos y factura?', 'Taxes and invoice?'],
@@ -219,7 +219,7 @@
   // ───────────────── Utilidades del asistente ─────────────────
   const fmt = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, '<kbd>$1</kbd>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => '<a href="' + u + '"' + (/^#/.test(u) ? ' data-pzc-close' : '') + '>' + t + '</a>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => '<a href="' + u + '"' + (/^#/.test(u) ? ' data-pzc-close' : ' target="_blank" rel="noopener"') + '>' + t + '</a>')
     .split('\n').map((l) => '<p>' + l + '</p>').join('');
   const val = (v) => (typeof v === 'function' ? v() : v);
   let busy = false;

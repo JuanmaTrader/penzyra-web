@@ -182,6 +182,13 @@
   .list li { display: flex; gap: 12px; align-items: flex-start; }
   .list li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: rgba(52,199,89,.2); color: var(--ok); display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 2px; }
   .price-box .btn { width: 100%; justify-content: center; }
+  .paynote { flex-basis: 100%; margin: 14px 0 0; font-size: 12.5px; color: var(--mut); }
+  .secpay { margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); text-align: left; font-size: 13.5px; color: var(--mut); }
+  .secpay .sp-h { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 14.5px; margin-bottom: 6px; }
+  .secpay .sp-h svg { color: var(--acc2); flex: none; }
+  .secpay p { margin: 0 0 6px; line-height: 1.5; }
+  .secpay .sp-l { margin: 8px 0 0; font-size: 13px; }
+  .secpay a { color: var(--acc2); text-decoration: underline; text-underline-offset: 3px; }
   .trial { margin-top: 14px; font-size: 14px; color: var(--mut); }
   .compare { max-width: 760px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center; }
   .compare div { padding: 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-size: 14px; color: var(--mut); }
@@ -666,6 +673,11 @@
       <a class="btn pri" href="#" data-buy hidden style="margin-bottom:10px">Comprar ahora</a>
       <a class="btn pri" href="#" data-download id="buyBtn">Empezar prueba gratis de 7 días</a>
       <div class="trial" data-en="No card needed to try. If you buy and it doesn&#39;t convince you, you get your money back within 14 days.">Sin tarjeta para probar. Si compras y no te convence, te devolvemos el dinero dentro de los 14 días.</div>
+      <div class="secpay">
+        <div class="sp-h"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b data-en="Secure payment, processed by Paddle">Pago seguro, procesado por Paddle</b></div>
+        <p data-en="Penzyra never sees or stores your card details. When you press Buy, a payment window from Paddle opens and Paddle handles the payment, taxes and receipt. Paddle is our reseller and Merchant of Record.">Penzyra nunca ve ni guarda los datos de tu tarjeta. Al pulsar Comprar se abre una ventana de pago de Paddle, que se encarga del cobro, de los impuestos y del recibo. Paddle es nuestro revendedor y comerciante de registro.</p>
+        <p class="sp-l"><a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noopener" data-en="Paddle buyer terms">Términos de compra de Paddle</a> · <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener" data-en="Paddle privacy policy">Privacidad de Paddle</a> · <a href="reembolso.html" data-en="Refund policy">Política de reembolso</a></p>
+      </div>
     </div>
     <div class="compare reveal">
       <div><b>Una sola vez</b>sin cuotas, sin sorpresas</div>
@@ -702,6 +714,7 @@
     <div class="faq reveal">
       <details><summary>¿Qué incluye la prueba de 7 días?</summary><p>Todo: las 13 herramientas, sin límites ni marcas de agua. No te pedimos tarjeta. Al terminar los 7 días, si quieres seguir usándolo, compras la licencia y la activas con tu clave.</p></details>
       <details><summary data-en="Why a one-time payment instead of a subscription?">¿Por qué un pago único y no una suscripción?</summary><p data-en="Because a drawing and recording program shouldn&#39;t charge you every month for something that already works on your computer. You pay once and it&#39;s yours, with version 1 updates included.">Porque un programa de dibujo y grabación no debería cobrarte cada mes por algo que ya funciona en tu computador. Pagas una vez y es tuyo, con las mejoras de la versión 1 incluidas.</p></details>
+            <details><summary data-en="Is it safe to pay? Where do I pay?">¿Es seguro pagar? ¿Dónde pago?</summary><p data-en="Yes. Payment is made in a window from Paddle (paddle.com), a payments company that acts as the seller of record. Penzyra never receives or stores your card number or any payment data; we only get your email to send you the license. Paddle handles taxes, the receipt and refunds. You can read their buyer terms and privacy policy at paddle.com/legal.">Sí. El pago se hace en una ventana de Paddle (paddle.com), empresa de pagos que actúa como vendedor ante la ley. Penzyra nunca recibe ni guarda el número de tu tarjeta ni ningún dato de pago; solo recibimos tu correo para enviarte la licencia. Paddle se encarga de los impuestos, el recibo y los reembolsos. Puedes leer sus términos de compra y su política de privacidad en paddle.com/legal.</p></details>
       <details><summary>¿De verdad es un pago único?</summary><p>Sí. Pagas una vez y la licencia es tuya. Las mejoras y los arreglos de la versión 1 están incluidos. Solo una futura versión 2 con grandes cambios tendría un precio aparte, con descuento para ti.</p></details>
       <details><summary>¿Cómo llegan las actualizaciones?</summary><p>Penzyra las descarga sola cuando hay una versión nueva y te avisa. Tú decides cuándo reiniciar para aplicarla.</p></details>
       <details><summary>¿Funciona en Mac?</summary><p>Hoy está disponible para Windows 10 y 11. La versión para Mac está en preparación y tendrá su propia licencia, aparte de la de Windows.</p></details>
@@ -728,6 +741,7 @@
   <div class="wrap">
     <div class="logo" style="font-size:16px;gap:14px"><img src="assets/logo.png" alt="Penzyra" style="height:40px" width="125" height="40"><span>© 2026</span></div>
     <div><a href="mailto:soporte@penzyra.com" id="mailLink">Soporte</a><a href="privacidad.html" data-en="Privacy">Privacidad</a><a href="licencia.html" data-en="Terms &amp; license">Términos y licencia</a><a href="reembolso.html" data-en="Refunds">Reembolsos</a></div>
+        <p class="paynote" data-en="Payments are processed by Paddle.com Market Limited, our Merchant of Record. Penzyra does not collect or store card data.">Los pagos los procesa Paddle.com Market Limited, nuestro comerciante de registro. Penzyra no recoge ni guarda datos de tarjeta.</p>
   </div>
 </footer>
 
