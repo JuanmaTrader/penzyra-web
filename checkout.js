@@ -42,6 +42,7 @@
     Paddle.PricePreview({ items: [{ priceId: cfg.priceId, quantity: 1 }] }).then((r) => {
       if (r.data.currencyCode !== 'COP') return;
       cop = Math.round(Number(r.data.details.lineItems[0].totals.total) / 100).toLocaleString('es-CO');
+      window.PZ_COP = cop;                                       // lo usa el asistente de ayuda (chat.js)
       paint();
     }).catch(() => { });                                        // si falla, queda el precio en dolares
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
