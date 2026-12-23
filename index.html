@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penzyra · Dibuja, resalta y graba sobre cualquier pantalla</title>
-<meta name="description" content="Penzyra es la barra de herramientas para Windows que te deja dibujar sobre cualquier ventana, resaltar texto al leer, usar una pizarra, recortar la pantalla y grabarte con cámara y voz. Pago único. Prueba 7 días gratis.">
+<meta name="description" content="Penzyra es la barra de herramientas para Windows y Mac que te deja dibujar sobre cualquier ventana, resaltar texto al leer, usar una pizarra, recortar la pantalla y grabarte con cámara y voz. Pago único. Prueba 7 días gratis.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="canonical" href="https://penzyra.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Penzyra">
 <meta property="og:title" content="Penzyra: dibuja, resalta y graba sobre cualquier pantalla">
-<meta property="og:description" content="Dibuja, resalta, recorta y graba en Windows. Grabador incluido y un solo pago, sin mensualidades. Prueba 7 días gratis.">
+<meta property="og:description" content="Dibuja, resalta, recorta y graba en Windows y Mac. Grabador incluido y un solo pago, sin mensualidades. Prueba 7 días gratis.">
 <meta property="og:image" content="https://penzyra.com/assets/og.png">
 <meta property="og:url" content="https://penzyra.com/">
 <link rel="stylesheet" href="extras.css">
@@ -182,6 +182,31 @@
   .list li { display: block; position: relative; padding-left: 34px; }
   .list li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: rgba(52,199,89,.2); color: var(--ok); display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 2px; }
   .price-box .btn { width: 100%; justify-content: center; }
+  /* Windows y Mac: descarga y compra */
+  .osi { width: 20px; height: 20px; flex: none; }
+  .dlpair { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn.dl { min-width: 250px; padding: 13px 24px; gap: 14px; text-align: left; background: rgba(255,255,255,.07); color: var(--txt); border: 1px solid var(--line); }
+  .btn.dl .osi { width: 28px; height: 28px; }
+  .btn.dl b, .btn.dl small { display: block; line-height: 1.3; } .btn.dl small { font-size: 12.5px; font-weight: 500; opacity: .8; }
+  .btn.dl:hover { transform: translateY(-2px); background: rgba(255,255,255,.13); }
+  html:not(.os-mac) .btn.dl[data-os="win"], html.os-mac .btn.dl[data-os="mac"] { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 10px 30px rgba(229,32,46,.4); }
+  .hero2 { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: center; margin-top: 16px; }
+  .hero2 .more { color: var(--mut); font-weight: 600; font-size: 15px; text-underline-offset: 4px; } .hero2 .more:hover { color: #fff; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; max-width: 940px; margin: 58px auto 0; }
+  .plan { position: relative; display: flex; flex-direction: column; align-items: center; padding: 38px 32px 30px; border-radius: 30px; text-align: center; background: linear-gradient(160deg, #1b1d33, #12131f); border: 1px solid var(--line); }
+  .plan .ribbon { display: none; }
+  html:not(.os-mac) .plan[data-plan="win"], html.os-mac .plan[data-plan="mac"] { border-color: rgba(229,32,46,.6); box-shadow: 0 30px 80px rgba(229,32,46,.2); }
+  html.os-win .plan[data-plan="win"] .ribbon, html.os-mac .plan[data-plan="mac"] .ribbon { display: block; }
+  .p-ic { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 20px; margin-bottom: 16px; color: #fff; background: rgba(229,32,46,.16); border: 1px solid rgba(229,32,46,.4); } .p-ic .osi { width: 32px; height: 32px; }
+  .plan h3 { font-size: 24px; } .p-req { margin: 8px 0 18px; font-size: 14.5px; color: var(--mut); }
+  .plan .amount { font-size: 58px; } .plan .amount small { font-size: 22px; } .plan .once { margin-bottom: 22px; }
+  .plan .btn { width: 100%; justify-content: center; margin-bottom: 12px; }
+  .plan .buynote { margin: 2px 0 6px; font-size: 12.5px; color: var(--mut); }
+  .p-more { width: 100%; margin-top: auto; padding-top: 18px; font-size: 13.5px; color: var(--mut); } .p-more p { margin: 10px 0 0; line-height: 1.5; }
+  .p-more .store { display: inline-block; } .p-guide { display: inline-flex; align-items: center; min-height: 54px; color: #ff9b94; font-size: 15.5px; font-weight: 700; text-underline-offset: 4px; }
+  .incl { max-width: 940px; margin: 26px auto 0; padding: 32px; border-radius: 26px; background: var(--card); border: 1px solid var(--line); }
+  .incl h3 { font-size: 21px; margin-bottom: 20px; text-align: center; } .incl .list { grid-template-columns: 1fr 1fr; gap: 12px 32px; margin-bottom: 20px; } .incl .trial { text-align: center; }
+  @media (max-width: 760px) { .plans, .incl .list { grid-template-columns: 1fr; } .plans { gap: 34px; } html.os-mac .plan[data-plan="mac"] { order: -1; } .btn.dl { width: 100%; } .plan { padding: 34px 22px 26px; } .incl { padding: 26px 20px; } }
   .paynote { flex-basis: 100%; margin: 14px 0 0; font-size: 12.5px; color: var(--mut); }
   .buynote { display: none; margin: -2px 0 12px; font-size: 12px; color: rgba(255,255,255,.42); align-items: center; justify-content: center; gap: 6px; }
   .buynote:not([hidden]) { display: flex; }
@@ -256,15 +281,15 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Para Windows</span>
+      <span class="eyebrow">Para Windows y Mac</span>
       <h1 style="margin-top:14px" data-en="Draw, highlight and record on <em>any screen</em>.<br>Pay once. It&#39;s yours.">Dibuja, resalta y graba sobre <em>cualquier pantalla</em>.<br>Pagas una vez. Es tuyo.</h1>
       <p class="lead" data-en="Annotate, highlight, snip and record with camera and voice from one bar that you customize. No subscription: the screen recorder is already included.">Anota, resalta, recorta y graba con cámara y voz desde una barra que tú personalizas. Sin suscripción: el grabador de pantalla ya viene incluido.</p>
-      <div class="cta" data-en="<a class=&quot;btn pri&quot; href=&quot;#precio&quot; data-download>Download the 7-day trial</a><a class=&quot;btn sec&quot; href=&quot;#herramientas&quot;>See how each tool works</a>">
-        <a class="btn pri" href="#precio" data-download>Descargar prueba de 7 días</a>
-        <a class="btn sec" href="#herramientas">Ver cómo funciona cada herramienta</a>
+      <div class="dlpair">
+        <a class="btn dl" href="#" data-download data-os="win"><svg class="osi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.5-1v7H3zM11.5 4.4L21 3v8.6h-9.5zM3 12.6h7.5v7l-7.5-1zM11.5 12.6H21V21l-9.5-1.4z"/></svg><span><b data-en="Download for Windows">Descargar para Windows</b><small data-en="Windows 10 and 11">Windows 10 y 11</small></span></a>
+        <a class="btn dl" href="#" data-download data-os="mac"><svg class="osi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span><b data-en="Download for Mac">Descargar para Mac</b><small data-en="macOS 13 or later">macOS 13 o posterior</small></span></a>
       </div>
       <p class="micro" data-en="No card needed to try · 7 days free · Collects none of your data">Sin tarjeta para probar · 7 días gratis · No recoge ningún dato tuyo</p>
-      <div><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="200" style="display:block;width:200px;height:auto"></a></div>
+      <div class="hero2"><a class="store" href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="170" style="display:block;width:170px;height:auto"></a><a class="more" href="#herramientas" data-en="See how each tool works">Ver cómo funciona cada herramienta</a></div>
     </div>
     <div class="stage">
       <div class="screen">
@@ -354,7 +379,7 @@
           <li data-en="<b>Round, chisel or square tip</b>, and thickness from 1 to 40 px"><b>Punta redonda, de cincel o cuadrada</b>, y grosor de 1 a 40 px</li>
           <li data-en="<b>Pick your color</b> from 14 ready-made ones, or slide to any other shade"><b>Elige tu color</b> entre 14 ya listos, o desliza hasta cualquier otro tono</li>
           <li data-en="<b>Shapes</b>: freehand, straight line, arrow, rectangle and ellipse"><b>Formas</b>: mano alzada, línea recta, flecha, rectángulo y elipse</li>
-          <li data-en="<b>Spanish and English</b>, chosen in Settings (it follows your Windows language at first)"><b>Español e inglés</b>, a tu elección en Ajustes (al empezar usa el idioma de tu Windows)</li>
+          <li data-en="<b>Spanish and English</b>, chosen in Settings (it follows your system language at first)"><b>Español e inglés</b>, a tu elección en Ajustes (al empezar usa el idioma de tu sistema)</li>
         </ul>
       </div>
       <div class="desk pens">
@@ -636,7 +661,7 @@
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3.5l13 6.2-5.6 1.8-2 5.8z"/></svg></div><h3>Dibuja o usa el PC</h3><p>Un atajo cambia entre dibujar y usar el ratón con normalidad. Tu trabajo nunca queda bloqueado.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="2"/><path d="M14 8h7M14 12h7M14 16h7"/></svg></div><h3>Una barra a tu gusto</h3><p>Muévela, pégala a un borde, cámbiale el color, el tamaño y la transparencia.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><h3>Tu privacidad intacta</h3><p>Penzyra no recoge datos ni te pide registrarte. Lo que dibujas y grabas se queda en tu ordenador.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.5 6.5a8 8 0 1011 0"/></svg></div><h3>Ligero en reposo</h3><p>Sin usarlo apenas gasta procesador y se abre con Windows si tú quieres.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.5 6.5a8 8 0 1011 0"/></svg></div><h3>Ligero en reposo</h3><p>Sin usarlo apenas gasta procesador y se abre al encender el computador si tú quieres.</p></div>
     </div>
     <div class="center" style="margin-top:56px">
       <span class="eyebrow">Para quién es</span>
@@ -660,25 +685,44 @@
       <h2 style="margin-top:12px">Lo pagas una vez. Es tuyo.</h2>
       <p class="lead" style="margin-top:14px">Sin suscripción ni cuotas mensuales. Pruébalo 7 días completo y decide después.</p>
     </div>
-    <div class="price-box reveal">
-      <div class="ribbon">PRUEBA GRATIS 7 DÍAS</div>
-      <div class="amount"><small>US$</small><span id="priceAmount">24.99</span></div>
-      <div class="once" data-en="one payment · no monthly fees · license for your personal use">un solo pago · sin mensualidades · licencia para tu uso personal</div>
+    <div class="plans reveal">
+      <div class="plan" data-plan="win">
+        <div class="ribbon" data-en="YOUR SYSTEM">TU SISTEMA</div>
+        <div class="p-ic"><svg class="osi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.5-1v7H3zM11.5 4.4L21 3v8.6h-9.5zM3 12.6h7.5v7l-7.5-1zM11.5 12.6H21V21l-9.5-1.4z"/></svg></div>
+        <h3 data-en="Penzyra for Windows">Penzyra para Windows</h3>
+        <p class="p-req" data-en="Windows 10 and 11">Windows 10 y 11</p>
+        <div class="amount"><small>US$</small><span data-amount>24.99</span></div>
+        <div class="once" data-en="one payment, no monthly fees">un solo pago, sin mensualidades</div>
+        <a class="btn pri" href="#" data-buy="win" hidden>Comprar</a>
+        <a class="btn sec" href="#" data-download data-os="win"><svg class="osi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-en="Try it free for 7 days">Probar gratis 7 días</span></a>
+        <div class="buynote" data-buy-note="win" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Secure payment with Paddle · your key arrives by email">Pago seguro con Paddle · tu clave llega por correo</span></div>
+        <div class="p-more"><a class="store" href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="150" style="display:block;width:150px;height:auto"></a><p data-en="Also in the Microsoft Store, without a free trial. The price is shown in your currency.">También en la Microsoft Store, sin prueba gratis. El precio se muestra en tu moneda.</p></div>
+      </div>
+      <div class="plan" data-plan="mac">
+        <div class="ribbon" data-en="YOUR SYSTEM">TU SISTEMA</div>
+        <div class="p-ic"><svg class="osi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></div>
+        <h3 data-en="Penzyra for Mac">Penzyra para Mac</h3>
+        <p class="p-req" data-en="macOS 13 or later · Apple Silicon and Intel">macOS 13 o posterior · Apple Silicon e Intel</p>
+        <div class="amount"><small>US$</small><span data-amount>24.99</span></div>
+        <div class="once" data-en="one payment, no monthly fees">un solo pago, sin mensualidades</div>
+        <a class="btn pri" href="#" data-buy="mac" hidden>Comprar</a>
+        <a class="btn sec" href="#" data-download data-os="mac"><svg class="osi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-en="Try it free for 7 days">Probar gratis 7 días</span></a>
+        <div class="buynote" data-buy-note="mac" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Secure payment with Paddle · your key arrives by email">Pago seguro con Paddle · tu clave llega por correo</span></div>
+        <div class="p-more"><a class="p-guide" href="mac.html" data-en="Mac installation guide">Guía de instalación para Mac</a><p data-en="The first time, macOS asks you to confirm that you want to open it. The guide shows you how, step by step.">La primera vez, macOS te pide confirmar que quieres abrirla. La guía te lo enseña paso a paso.</p></div>
+      </div>
+    </div>
+    <div class="incl reveal">
+      <h3 data-en="Both include everything">Las dos lo incluyen todo</h3>
       <ul class="list">
         <li>Las 13 herramientas, sin límites ni marcas de agua</li>
         <li data-en="<b>Screen recorder included</b>: formats for TikTok, Reels, Instagram and YouTube"><b>Grabador de pantalla incluido</b>: formatos para TikTok, Reels, Instagram y YouTube</li>
         <li data-en="<b>Customizable bar</b>: color, size, transparency and position"><b>Barra personalizable</b>: color, tamaño, transparencia y lugar</li>
-        <li><b>Actualizaciones incluidas</b> en toda la versión 1 (mejoras y arreglos automáticos)</li>
+        <li><b>Actualizaciones incluidas</b> en toda la versión 1 (mejoras y arreglos)</li>
         <li>Varios monitores, tableta con presión, grabadora con cámara</li>
         <li>Soporte por correo</li>
         <li>Tu licencia funciona sin conexión</li>
       </ul>
-      <a class="btn pri" href="#" data-buy hidden style="margin-bottom:10px">Comprar ahora</a>
-      <div class="buynote" data-buy-note hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Secure payment processed by Paddle · we never see your card">Pago seguro procesado por Paddle · no vemos tu tarjeta</span></div>
-      <a class="btn pri" href="#" data-download id="buyBtn">Empezar prueba gratis de 7 días</a>
-      <div class="trial" data-en="No card needed to try. If you buy and it doesn&#39;t convince you, you get your money back within 14 days.">Sin tarjeta para probar. Si compras y no te convence, te devolvemos el dinero dentro de los 14 días.</div>
-      <div style="display:flex;justify-content:center"><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="200" style="display:block;width:200px;height:auto"></a></div>
-      <div class="trial" data-en="The Store version has no free trial: Microsoft handles the payment and the price is shown in your currency.">La versión de la Store no tiene prueba gratis: Microsoft gestiona el pago y muestra el precio en tu moneda.</div>
+      <div class="trial" data-en="No card needed to try. If you buy and it doesn&#39;t convince you, you get your money back within 14 days. The Windows and Mac licenses are separate: each one works only on its own system.">Sin tarjeta para probar. Si compras y no te convence, te devolvemos el dinero dentro de los 14 días. Las licencias de Windows y de Mac son distintas: cada una funciona solo en su sistema.</div>
       <div class="secpay">
         <div class="sp-h"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b data-en="Secure payment, processed by Paddle">Pago seguro, procesado por Paddle</b></div>
         <p data-en="Penzyra never sees or stores your card details. When you press Buy, a payment window from Paddle opens and Paddle handles the payment, taxes and receipt. Paddle is the payment platform that sits between you and us: it takes the payment, handles taxes and issues your receipt.">Penzyra nunca ve ni guarda los datos de tu tarjeta. Al pulsar Comprar se abre una ventana de pago de Paddle, que se encarga del cobro, de los impuestos y del recibo. Paddle es la plataforma de pagos que hace de puente entre tú y nosotros: cobra, se encarga de los impuestos y te da el recibo.</p>
@@ -700,14 +744,15 @@
       <div>
         <span class="eyebrow">Siempre al día</span>
         <h2 style="margin-top:12px">Penzyra mejora sin que muevas un dedo</h2>
-        <p class="lead" style="margin-top:14px">Cuando hay una versión nueva, Penzyra te avisa y se actualiza sola. Las mejoras y los arreglos de la versión 1 son gratis para siempre. Si algún día sale una versión 2 con grandes novedades, tendrás un descuento para pasar a ella, y la 1 seguirá funcionando.</p>
+        <p class="lead" style="margin-top:14px">Cuando hay una versión nueva, Penzyra te avisa: en Windows se actualiza sola y en Mac la descargas con un clic. Las mejoras y los arreglos de la versión 1 son gratis para siempre. Si algún día sale una versión 2 con grandes novedades, tendrás un descuento para pasar a ella, y la 1 seguirá funcionando.</p>
       </div>
       <div class="timeline">
         <div class="ver"><b>v1.0</b><span>Pluma, marcador, resaltador de lectura, neón, arcoíris, láser, borrador, formas, recorte y grabadora.</span></div>
         <div class="ver"><b>v1.1</b><span>Pizarra con papel y trama a elegir, prueba de 7 días y actualizaciones automáticas.</span></div>
         <div class="ver"><b>v1.2</b><span>Español e inglés: eliges el idioma en Ajustes.</span></div>
         <div class="ver"><b>v1.3</b><span>Difuminar: oculta información privada antes de recortar.</span></div>
-        <div class="ver"><b>Próximo</b><span>Versión para Mac, texto sobre la pantalla y foco tipo linterna.</span></div>
+        <div class="ver"><b data-en="Mac">Mac</b><span data-en="Penzyra comes to the Mac, with the same tools and its own license.">Penzyra llega al Mac, con las mismas herramientas y su propia licencia.</span></div>
+        <div class="ver"><b>Próximo</b><span data-en="Text on screen and a flashlight-style spotlight.">Texto sobre la pantalla y foco tipo linterna.</span></div>
       </div>
     </div>
   </div>
@@ -722,8 +767,8 @@
       <details><summary data-en="Why a one-time payment instead of a subscription?">¿Por qué un pago único y no una suscripción?</summary><p data-en="Because a drawing and recording program shouldn&#39;t charge you every month for something that already works on your computer. You pay once and it&#39;s yours, with version 1 updates included.">Porque un programa de dibujo y grabación no debería cobrarte cada mes por algo que ya funciona en tu computador. Pagas una vez y es tuyo, con las mejoras de la versión 1 incluidas.</p></details>
             <details><summary data-en="Is it safe to pay? Where do I pay?">¿Es seguro pagar? ¿Dónde pago?</summary><p data-en="Yes. Payment is made in a window from Paddle (paddle.com), a payments company that acts as the seller of record. Penzyra never receives or stores your card number or any payment data; we only get your email to send you the license. Paddle handles taxes, the receipt and refunds. You can read their buyer terms and privacy policy at paddle.com/legal.">Sí. El pago se hace en una ventana de Paddle (paddle.com), empresa de pagos que actúa como vendedor ante la ley. Penzyra nunca recibe ni guarda el número de tu tarjeta ni ningún dato de pago; solo recibimos tu correo para enviarte la licencia. Paddle se encarga de los impuestos, el recibo y los reembolsos. Puedes leer sus términos de compra y su política de privacidad en paddle.com/legal.</p></details>
       <details><summary>¿De verdad es un pago único?</summary><p>Sí. Pagas una vez y la licencia es tuya. Las mejoras y los arreglos de la versión 1 están incluidos. Solo una futura versión 2 con grandes cambios tendría un precio aparte, con descuento para ti.</p></details>
-      <details><summary>¿Cómo llegan las actualizaciones?</summary><p>Penzyra las descarga sola cuando hay una versión nueva y te avisa. Tú decides cuándo reiniciar para aplicarla.</p></details>
-      <details><summary>¿Funciona en Mac?</summary><p>Hoy está disponible para Windows 10 y 11. La versión para Mac está en preparación y tendrá su propia licencia, aparte de la de Windows.</p></details>
+      <details><summary>¿Cómo llegan las actualizaciones?</summary><p data-en="On Windows, Penzyra downloads them by itself and lets you know; you decide when to restart to apply them. On Mac it lets you know and you download the new version with one click.">En Windows, Penzyra las descarga sola y te avisa; tú decides cuándo reiniciar para aplicarla. En Mac te avisa y descargas la versión nueva con un clic.</p></details>
+      <details><summary>¿Funciona en Mac?</summary><p data-en="Yes. It works on macOS 13 Ventura or later, on Macs with Apple Silicon and Intel. The Mac license is separate from the Windows one. The first time, macOS asks you to confirm that you want to open it: we explain it step by step in &lt;a href=&quot;mac.html&quot;&gt;the Mac guide&lt;/a&gt;.">Sí. Funciona en macOS 13 Ventura o posterior, en Macs con Apple Silicon e Intel. La licencia de Mac es aparte de la de Windows. La primera vez, macOS te pide confirmar que quieres abrirla: te lo explicamos paso a paso en <a href="mac.html">la guía para Mac</a>.</p></details>
       <details><summary>¿Funciona con mi tableta?</summary><p>Funciona con tabletas Wacom, con presión en el trazo. Si usas otra marca, como Huion o XP-Pen, y algo no te funciona, escríbenos.</p></details>
       <details><summary>¿Se ve en Zoom, Meet y Teams?</summary><p>Si compartes toda tu pantalla, lo que dibujas se ve para todos los asistentes, porque Penzyra dibuja directamente sobre ella. Y si lo que vas a compartir es una captura, Difuminar te deja tapar antes los datos que no quieres que nadie vea.</p></details>
       <details><summary>¿Recoge datos míos?</summary><p>No. Penzyra no envía lo que dibujas, grabas ni capturas. Todo se guarda en tu ordenador.</p></details>
@@ -737,9 +782,12 @@
   <div class="wrap reveal">
     <h2>Haz que te entiendan a la primera</h2>
     <p class="lead" style="margin:16px auto 30px">Pruébalo 7 días gratis y mira cómo cambian tus explicaciones.</p>
-    <a class="btn pri" href="#" data-download>Descargar Penzyra para Windows</a>
-    <p class="micro">Windows 10 y 11 · Sin tarjeta para probar</p>
-    <div><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="200" style="display:block;width:200px;height:auto"></a></div>
+    <div class="dlpair">
+      <a class="btn dl" href="#" data-download data-os="win"><svg class="osi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.5-1v7H3zM11.5 4.4L21 3v8.6h-9.5zM3 12.6h7.5v7l-7.5-1zM11.5 12.6H21V21l-9.5-1.4z"/></svg><span><b data-en="Download for Windows">Descargar para Windows</b><small data-en="Windows 10 and 11">Windows 10 y 11</small></span></a>
+      <a class="btn dl" href="#" data-download data-os="mac"><svg class="osi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span><b data-en="Download for Mac">Descargar para Mac</b><small data-en="macOS 13 or later">macOS 13 o posterior</small></span></a>
+    </div>
+    <p class="micro" data-en="7 days free · No card needed to try">7 días gratis · Sin tarjeta para probar</p>
+    <div class="hero2"><a class="store" href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="170" style="display:block;width:170px;height:auto"></a></div>
   </div>
 </section>
 </main>
@@ -747,7 +795,7 @@
 <footer>
   <div class="wrap">
     <div class="logo" style="font-size:16px;gap:14px"><img src="assets/logo.png" alt="Penzyra" style="height:40px" width="125" height="40"><span>© 2026</span></div>
-    <div><a href="mailto:soporte@penzyra.com" id="mailLink">Soporte</a><a href="privacidad.html" data-en="Privacy">Privacidad</a><a href="licencia.html" data-en="Terms &amp; license">Términos y licencia</a><a href="reembolso.html" data-en="Refunds">Reembolsos</a></div>
+    <div><a href="mailto:soporte@penzyra.com" id="mailLink" data-en="Support">Soporte</a><a href="privacidad.html" data-en="Privacy">Privacidad</a><a href="licencia.html" data-en="Terms &amp; license">Términos y licencia</a><a href="reembolso.html" data-en="Refunds">Reembolsos</a></div>
         <p class="paynote" data-en="Payments are processed by Paddle.com Market Limited, the payment platform that acts as intermediary between you and Penzyra. Penzyra does not collect or store card data.">Los pagos los procesa Paddle.com Market Limited, la plataforma de pagos que hace de intermediaria entre tú y Penzyra. Penzyra no recoge ni guarda datos de tarjeta.</p>
   </div>
 </footer>
@@ -760,14 +808,22 @@
     downloadUrl: 'https://github.com/JuanmaTrader/penzyra-descargas/releases/latest/download/Penzyra-Setup.exe',   // enlace fijo: lo sube npm run publicar
     supportMail: 'soporte@penzyra.com',       // correo de soporte
   };
+  // ───── Windows o Mac: se destaca el del visitante; ?os=mac llega desde la propia app ─────
+  const osParam = (location.search.match(/[?&]os=(mac|win)\b/) || [])[1];
+  window.PZ_OS = osParam || (/Mac/i.test(navigator.platform || navigator.userAgent) && !(navigator.maxTouchPoints > 1) ? 'mac' : 'win');
+  function setOS(os) {
+    window.PZ_OS = os;
+    document.documentElement.classList.toggle('os-mac', os === 'mac');
+    document.documentElement.classList.toggle('os-win', os === 'win' && (osParam === 'win' || /Windows/i.test(navigator.userAgent)));   // en un teléfono no se dice «tu sistema»
+    setupLinks();
+  }
+  const dl = (a) => ((a.dataset.os || window.PZ_OS) === 'mac' ? 'mac.html?d=1' : CONFIG.downloadUrl);   // en Mac la guía empieza la descarga y explica cómo abrirla
   // Enlaces que dependen de CONFIG (se repiten tras cambiar de idioma, que reescribe esos textos)
   function setupLinks() {
-    const pa = document.getElementById('priceAmount'); if (pa) pa.textContent = CONFIG.price;
-    document.querySelectorAll('[data-download]').forEach((a) => { if (a.id !== 'buyBtn' && !a.getAttribute('href').startsWith('#precio')) a.href = CONFIG.downloadUrl; });
-    const bb = document.getElementById('buyBtn'); if (bb) bb.href = CONFIG.downloadUrl;
+    document.querySelectorAll('[data-download]').forEach((a) => { if (!a.getAttribute('href').startsWith('#precio')) a.href = dl(a); });
     const ml = document.getElementById('mailLink'); if (ml) ml.href = 'mailto:' + CONFIG.supportMail;
   }
-  setupLinks();
+  setOS(window.PZ_OS);
   // ───── Idioma: español / inglés ─────
   const norm = (h) => h.replace(/<br\s*\/?>/g, '<br>').replace(/\s+/g, ' ').replace(/=""/g, '').trim();
   const EN = {}; for (const k in (window.I18N_EN || {})) EN[norm(k)] = window.I18N_EN[k];
@@ -781,8 +837,8 @@
       walk(c);
     }
   })(document.body);
-  const META = { es: { t: 'Penzyra · Dibuja, resalta y graba sobre cualquier pantalla', d: 'Penzyra es la barra de herramientas para Windows que te deja dibujar sobre cualquier ventana, resaltar texto al leer, usar una pizarra, recortar la pantalla y grabarte con cámara y voz. Pago único. Prueba 7 días gratis.' },
-    en: { t: 'Penzyra · Draw, highlight and record on any screen', d: 'Penzyra is the Windows toolbar that lets you draw over any window, highlight text as you read, use a whiteboard, snip your screen and record yourself with camera and voice. One-time payment. 7-day free trial.' } };
+  const META = { es: { t: 'Penzyra · Dibuja, resalta y graba sobre cualquier pantalla', d: 'Penzyra es la barra de herramientas para Windows y Mac que te deja dibujar sobre cualquier ventana, resaltar texto al leer, usar una pizarra, recortar la pantalla y grabarte con cámara y voz. Pago único. Prueba 7 días gratis.' },
+    en: { t: 'Penzyra · Draw, highlight and record on any screen', d: 'Penzyra is the toolbar for Windows and Mac that lets you draw over any window, highlight text as you read, use a whiteboard, snip your screen and record yourself with camera and voice. One-time payment. 7-day free trial.' } };
   function applyLang(l, save) {
     document.documentElement.lang = l;
     for (const x of leaves) x.el.innerHTML = l === 'en' && (x.en || EN[x.key]) ? (x.en || EN[x.key]) : x.es;

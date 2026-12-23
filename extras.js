@@ -49,7 +49,7 @@
       '<div class="rng"><label><span>' + t('Tamaño', 'Size') + '</span><b id="czScV"></b></label><input class="zr" id="czSc" type="range" min="60" max="130" step="5" value="' + CZ.scale + '"></div></div>' +
       '<div class="grp"><span class="lab">' + t('Cuando no la necesitas', 'When you don’t need it') + '</span><div class="seg"><button type="button" data-mini="0" class="' + (CZ.mini ? '' : 'on') + '">' + t('Completa', 'Full') + '</button><button type="button" data-mini="1" class="' + (CZ.mini ? 'on' : '') + '">' + t('Minimizada', 'Minimized') + '</button></div></div>';
     $('#czTag').textContent = t('Vista de ejemplo: así se ve en tu escritorio', 'Sample view: how it looks on your desktop');
-    $('#czFacts').innerHTML = ['Se pega sola a los bordes', 'Se oculta con un atajo (H)', 'Recuerda cómo la dejaste', 'Arranca con Windows si quieres'].map((s, i) => '<span>' + t(s, ['Snaps to the screen edges', 'Hide it with a hotkey (H)', 'Remembers how you left it', 'Starts with Windows if you want'][i]) + '</span>').join('');
+    $('#czFacts').innerHTML = ['Se pega sola a los bordes', 'Se oculta con un atajo (H)', 'Recuerda cómo la dejaste', 'Arranca con el computador si quieres'].map((s, i) => '<span>' + t(s, ['Snaps to the screen edges', 'Hide it with a hotkey (H)', 'Remembers how you left it', 'Starts with your computer if you want'][i]) + '</span>').join('');
     ctl.querySelectorAll('[data-dock]').forEach((b) => b.onclick = () => { CZ.dock = b.dataset.dock; paintCz(); renderCz(); });
     ctl.querySelectorAll('[data-bg]').forEach((b) => b.onclick = () => { CZ.bg = b.dataset.bg; paintCz(); renderCz(); });
     ctl.querySelectorAll('[data-mini]').forEach((b) => b.onclick = () => { CZ.mini = b.dataset.mini === '1'; paintCz(); renderCz(); });

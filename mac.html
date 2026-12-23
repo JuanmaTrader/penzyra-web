@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penzyra para Mac · Instalación</title>
+<meta name="description" content="Descarga Penzyra para Mac e instálala paso a paso: primera apertura, permisos y atajos. macOS 13 o posterior, Apple Silicon e Intel.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root { --line: rgba(255,255,255,.1); --mut: #a4a8c0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1017; color: #e9eaf5; font: 16px/1.65 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 80px; }
+  a { color: #ff9b94; } .mut { color: var(--mut); }
+  .top { display: flex; gap: 10px; align-items: center; margin-bottom: 30px; } .top img { width: 30px; height: 30px; }
+  .top button { margin-left: auto; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--line); background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.02em; } h2 { font-size: 21px; margin: 40px 0 10px; }
+  .btn { display: inline-flex; margin: 20px 0 6px; padding: 14px 26px; border-radius: 14px; background: linear-gradient(135deg,#e5202e,#ff6a5a); color: #fff; font-weight: 700; text-decoration: none; }
+  ol { padding: 0; margin: 0; list-style: none; counter-reset: n; }
+  ol li { position: relative; counter-increment: n; padding: 14px 16px 14px 58px; margin: 10px 0; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); }
+  ol li::before { content: counter(n); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: rgba(229,32,46,.25); color: #ffb4ae; font-weight: 700; text-align: center; line-height: 28px; }
+  kbd { font: inherit; font-weight: 600; background: rgba(255,255,255,.12); padding: 1px 8px; border-radius: 6px; }
+  .note { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+  html[lang="en"] .es, html:not([lang="en"]) .en { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="assets/brand.png" alt=""><a href="index.html?os=mac">Penzyra</a><button type="button" id="lang">English</button></div>
+
+  <div class="es">
+    <h1>Penzyra para Mac</h1>
+    <p class="mut">macOS 13 Ventura o posterior · Apple Silicon e Intel · 7 días gratis, sin tarjeta</p>
+    <p class="note" data-dl hidden>La descarga está empezando. Si no empieza, pulsa el botón.</p>
+    <a class="btn" data-file href="#">Descargar Penzyra para Mac</a>
+    <h2>1. Instalar</h2>
+    <ol><li>Abre el archivo <b>Penzyra-Mac.dmg</b> y arrastra Penzyra a la carpeta <b>Aplicaciones</b>.</li><li>Abre Aplicaciones y haz doble clic en Penzyra.</li></ol>
+    <h2>2. La primera vez, macOS te pide confirmar</h2>
+    <p>Verás un aviso que dice que Apple no pudo comprobar la app. Sale porque Penzyra se descarga fuera de la App Store y todavía no lleva el certificado de Apple.</p>
+    <ol><li>Pulsa <b>Listo</b> en el aviso. No la muevas a la papelera.</li><li>Abre <b>Ajustes del Sistema</b> y entra en <b>Privacidad y seguridad</b>.</li><li>Baja hasta <b>Seguridad</b>: verás el nombre de Penzyra. Pulsa <b>Abrir igualmente</b> y confirma con tu contraseña o Touch ID.</li></ol>
+    <h2>3. Permisos</h2>
+    <p>Dibujar no necesita ningún permiso. Para el resto, Penzyra te abre una ventana y te lleva a cada ajuste:</p>
+    <ol><li><b>Grabación de pantalla:</b> para recortar, grabar y usar el resaltador de lectura. Al activarla, pulsa Reiniciar Penzyra.</li><li><b>Cámara y micrófono:</b> solo si quieres salir en tus grabaciones o que se oiga tu voz.</li><li><b>Accesibilidad:</b> opcional. Hace más suave desplazar la página mientras dibujas.</li></ol>
+    <p class="mut">Cuando instales una versión nueva, macOS puede pedirte otra vez la confirmación y los permisos.</p>
+    <h2>4. Dónde está y cómo se usa</h2>
+    <p>Penzyra no aparece en el Dock: su icono, un lápiz, está arriba a la derecha, en la barra de menús. Los atajos usan <kbd>Control</kbd> + <kbd>Mayúsculas</kbd>:</p>
+    <p><kbd>⌃⇧D</kbd> dibujar o usar el ratón · <kbd>⌃⇧H</kbd> mostrar u ocultar la barra · <kbd>⌃⇧S</kbd> recortar · <kbd>⌃⇧R</kbd> grabar · <kbd>⌃⇧Z</kbd> deshacer</p>
+    <p>¿Algo no te funciona? Escríbenos a <a href="mailto:soporte@penzyra.com">soporte@penzyra.com</a> y dinos qué versión de macOS tienes.</p>
+  </div>
+
+  <div class="en">
+    <h1>Penzyra for Mac</h1>
+    <p class="mut">macOS 13 Ventura or later · Apple Silicon and Intel · 7 days free, no card</p>
+    <p class="note" data-dl hidden>Your download is starting. If it doesn't, press the button.</p>
+    <a class="btn" data-file href="#">Download Penzyra for Mac</a>
+    <h2>1. Install</h2>
+    <ol><li>Open <b>Penzyra-Mac.dmg</b> and drag Penzyra to the <b>Applications</b> folder.</li><li>Open Applications and double-click Penzyra.</li></ol>
+    <h2>2. The first time, macOS asks you to confirm</h2>
+    <p>You will see a notice saying Apple could not verify the app. It appears because Penzyra is downloaded outside the App Store and does not carry Apple's certificate yet.</p>
+    <ol><li>Click <b>Done</b> on the notice. Do not move it to the Trash.</li><li>Open <b>System Settings</b> and go to <b>Privacy &amp; Security</b>.</li><li>Scroll down to <b>Security</b>: you will see the name Penzyra. Click <b>Open Anyway</b> and confirm with your password or Touch ID.</li></ol>
+    <h2>3. Permissions</h2>
+    <p>Drawing needs no permission. For the rest, Penzyra opens a window and takes you to each setting:</p>
+    <ol><li><b>Screen Recording:</b> to snip, record and use the reading highlighter. After turning it on, click Restart Penzyra.</li><li><b>Camera and microphone:</b> only if you want to appear in your recordings or have your voice heard.</li><li><b>Accessibility:</b> optional. It makes scrolling the page while you draw smoother.</li></ol>
+    <p class="mut">When you install a new version, macOS may ask you for the confirmation and the permissions again.</p>
+    <h2>4. Where it is and how to use it</h2>
+    <p>Penzyra does not appear in the Dock: its icon, a pencil, is at the top right, in the menu bar. Shortcuts use <kbd>Control</kbd> + <kbd>Shift</kbd>:</p>
+    <p><kbd>⌃⇧D</kbd> draw or use the mouse · <kbd>⌃⇧H</kbd> show or hide the bar · <kbd>⌃⇧S</kbd> snip · <kbd>⌃⇧R</kbd> record · <kbd>⌃⇧Z</kbd> undo</p>
+    <p>Something not working? Write to <a href="mailto:soporte@penzyra.com">soporte@penzyra.com</a> and tell us which macOS version you have.</p>
+  </div>
+</div>
+<script>
+  var FILE = 'https://github.com/JuanmaTrader/penzyra-descargas/releases/latest/download/Penzyra-Mac.dmg';   // enlace fijo: lo sube tools/publicar-mac.js
+  var saved = null; try { saved = localStorage.getItem('penzyra-lang'); } catch (e) { }
+  function set(l) { document.documentElement.lang = l; document.getElementById('lang').textContent = l === 'en' ? 'Español' : 'English'; document.title = l === 'en' ? 'Penzyra for Mac · Installation' : 'Penzyra para Mac · Instalación'; }
+  set(saved || (/^es/i.test(navigator.language || 'es') ? 'es' : 'en'));
+  document.getElementById('lang').onclick = function () { var l = document.documentElement.lang === 'en' ? 'es' : 'en'; set(l); try { localStorage.setItem('penzyra-lang', l); } catch (e) { } };
+  document.querySelectorAll('[data-file]').forEach(function (a) { a.href = FILE; });
+  if (/[?&]d=1\b/.test(location.search)) {
+    document.querySelectorAll('[data-dl]').forEach(function (p) { p.hidden = false; });
+    history.replaceState(null, '', location.pathname);           // recargar la guía no vuelve a descargar
+    setTimeout(function () { location.href = FILE; }, 700);
+  }
+</script>
+</body>
+</html>
