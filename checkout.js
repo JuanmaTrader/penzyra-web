@@ -15,8 +15,13 @@
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'es');
   const T = { es: { buy: 'Comprar ahora · US$24.99', trial: 'o descarga la prueba gratis de 7 días' }, en: { buy: 'Buy now · US$24.99', trial: 'or download the free 7-day trial' } };
 
+  let cop = '';                                                 // precio en pesos si Paddle ubica al visitante en Colombia
   function paint() {
-    document.querySelectorAll('[data-buy]').forEach((b) => { b.textContent = T[lang()].buy; });
+    document.querySelectorAll('[data-buy]').forEach((b) => { b.textContent = cop ? T[lang()].buy.replace('US$24.99', '$' + cop + ' COP') : T[lang()].buy; });
+    if (cop) {
+      const pa = document.getElementById('priceAmount'); if (pa) { pa.textContent = cop; const sm = pa.parentNode.querySelector('small'); if (sm) sm.textContent = 'COP $'; }
+      document.querySelectorAll('.big > b').forEach((b) => { b.textContent = '$' + cop + ' COP'; });
+    }
     const tb = document.getElementById('buyBtn'); if (tb) { tb.textContent = T[lang()].trial; tb.className = 'btn sec'; }
   }
   function open() {
@@ -34,6 +39,11 @@
     document.querySelectorAll('[data-buy-note]').forEach((n) => { n.hidden = false; });
     document.querySelectorAll('[data-buy]').forEach((b) => { b.hidden = false; b.addEventListener('click', (e) => { e.preventDefault(); open(); }); });
     paint();
+    Paddle.PricePreview({ items: [{ priceId: cfg.priceId, quantity: 1 }] }).then((r) => {
+      if (r.data.currencyCode !== 'COP') return;
+      cop = Math.round(Number(r.data.details.lineItems[0].totals.total) / 100).toLocaleString('es-CO');
+      paint();
+    }).catch(() => { });                                        // si falla, queda el precio en dolares
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   };
   document.head.appendChild(s);

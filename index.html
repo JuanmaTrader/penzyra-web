@@ -264,7 +264,7 @@
         <a class="btn sec" href="#herramientas">Ver cómo funciona cada herramienta</a>
       </div>
       <p class="micro" data-en="No card needed to try · 7 days free · Collects none of your data">Sin tarjeta para probar · 7 días gratis · No recoge ningún dato tuyo</p>
-      <div><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><span data-en="&lt;img src=&quot;https://get.microsoft.com/images/en-us%20dark.svg&quot; alt=&quot;Get it from Microsoft&quot; width=&quot;200&quot; style=&quot;display:block;width:200px;height:auto&quot;&gt;"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" width="200" style="display:block;width:200px;height:auto"></span></a></div>
+      <div><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="200" style="display:block;width:200px;height:auto"></a></div>
     </div>
     <div class="stage">
       <div class="screen">
@@ -677,7 +677,7 @@
       <div class="buynote" data-buy-note hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Secure payment processed by Paddle · we never see your card">Pago seguro procesado por Paddle · no vemos tu tarjeta</span></div>
       <a class="btn pri" href="#" data-download id="buyBtn">Empezar prueba gratis de 7 días</a>
       <div class="trial" data-en="No card needed to try. If you buy and it doesn&#39;t convince you, you get your money back within 14 days.">Sin tarjeta para probar. Si compras y no te convence, te devolvemos el dinero dentro de los 14 días.</div>
-      <div style="display:flex;justify-content:center"><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><span data-en="&lt;img src=&quot;https://get.microsoft.com/images/en-us%20dark.svg&quot; alt=&quot;Get it from Microsoft&quot; width=&quot;200&quot; style=&quot;display:block;width:200px;height:auto&quot;&gt;"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" width="200" style="display:block;width:200px;height:auto"></span></a></div>
+      <div style="display:flex;justify-content:center"><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="200" style="display:block;width:200px;height:auto"></a></div>
       <div class="trial" data-en="The Store version has no free trial: Microsoft handles the payment and the price is shown in your currency.">La versión de la Store no tiene prueba gratis: Microsoft gestiona el pago y muestra el precio en tu moneda.</div>
       <div class="secpay">
         <div class="sp-h"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b data-en="Secure payment, processed by Paddle">Pago seguro, procesado por Paddle</b></div>
@@ -739,7 +739,7 @@
     <p class="lead" style="margin:16px auto 30px">Pruébalo 7 días gratis y mira cómo cambian tus explicaciones.</p>
     <a class="btn pri" href="#" data-download>Descargar Penzyra para Windows</a>
     <p class="micro">Windows 10 y 11 · Sin tarjeta para probar</p>
-    <div><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><span data-en="&lt;img src=&quot;https://get.microsoft.com/images/en-us%20dark.svg&quot; alt=&quot;Get it from Microsoft&quot; width=&quot;200&quot; style=&quot;display:block;width:200px;height:auto&quot;&gt;"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" width="200" style="display:block;width:200px;height:auto"></span></a></div>
+    <div><a href="https://apps.microsoft.com/detail/9PN6L58BRN60" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Descargar desde Microsoft Store" data-en-src="https://get.microsoft.com/images/en-us%20dark.svg" data-en-alt="Get it from Microsoft" width="200" style="display:block;width:200px;height:auto"></a></div>
   </div>
 </section>
 </main>
@@ -789,6 +789,10 @@
     document.title = META[l].t; document.querySelector('meta[name=description]').content = META[l].d;
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     setupLinks();
+    document.querySelectorAll('img[data-en-src]').forEach((i) => {
+      if (!i.dataset.esSrc) { i.dataset.esSrc = i.getAttribute('src'); i.dataset.esAlt = i.alt; }
+      i.src = l === 'en' ? i.dataset.enSrc : i.dataset.esSrc; i.alt = l === 'en' ? i.dataset.enAlt : i.dataset.esAlt;
+    });
     if (save) { try { localStorage.setItem('penzyra-lang', l); } catch (e) { } }
   }
   document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
